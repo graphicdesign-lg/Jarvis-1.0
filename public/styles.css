@@ -1,0 +1,140 @@
+:root {
+  --bg: #05090f;
+  --panel: #0b1622;
+  --panel-2: #10283a;
+  --line: rgba(79, 209, 255, 0.22);
+  --accent: #4fd1ff;
+  --accent-deep: #1b7fb3;
+  --text: #d8f3ff;
+  --muted: #7f98a8;
+  --warn: #ff7b7b;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body { margin: 0; min-height: 100%; background: var(--bg); }
+body {
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(ellipse at 50% 0%, #0b2233 0%, var(--bg) 60%) fixed, var(--bg);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.muted { color: var(--muted); margin: 0; }
+.err { color: var(--warn); min-height: 1.5em; margin: 0; }
+
+/* Top bar */
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.brand { font-weight: 700; letter-spacing: 0.3em; color: var(--accent); margin: 0; font-size: 18px; }
+.top-right { display: flex; gap: 8px; align-items: center; }
+.pill {
+  font-size: 12px; letter-spacing: 0.12em; color: var(--accent);
+  border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px;
+}
+
+/* Buttons */
+.btn {
+  min-height: 44px; padding: 10px 14px; font: inherit; color: var(--accent);
+  background: transparent; border: 1px solid var(--line); border-radius: 12px; cursor: pointer;
+  touch-action: manipulation;
+}
+.btn:focus-visible, .seg-btn:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn.primary { background: var(--accent-deep); border-color: transparent; color: #fff; }
+.btn.ghost { border-color: transparent; }
+.btn.small { min-height: 36px; padding: 6px 12px; font-size: 14px; }
+.btn.wide { width: 100%; }
+.btn.round {
+  width: 84px; height: 84px; min-height: 0; border-radius: 50%; padding: 0;
+  font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.btn[aria-pressed="true"] { background: rgba(79, 209, 255, 0.2); border-color: var(--accent); box-shadow: 0 0 18px rgba(79, 209, 255, 0.35); }
+.btn.link { display: inline-block; margin-top: 8px; text-decoration: none; }
+
+/* Orb: the visual heart of the assistant */
+.core { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 0; }
+.orb {
+  width: 150px; height: 150px; border-radius: 50%; position: relative;
+  background: radial-gradient(circle at 35% 30%, #e3f8ff, #4fd1ff 35%, #0f5f86 70%, #06222f 100%);
+  box-shadow: 0 0 40px rgba(79, 209, 255, 0.35), inset 0 0 30px rgba(0, 0, 0, 0.4);
+  transition: box-shadow 0.4s ease;
+}
+.orb.small { width: 64px; height: 64px; }
+.orb::before {
+  content: ""; position: absolute; inset: -12px; border-radius: 50%;
+  border: 1px dashed rgba(79, 209, 255, 0.35);
+  animation: spin 14s linear infinite;
+}
+.orb.listening { animation: pulse 1.2s ease-in-out infinite; }
+.orb.thinking::before { animation-duration: 1.6s; border-color: var(--accent); border-style: solid; border-width: 2px; border-right-color: transparent; }
+.orb.speaking { animation: pulse 0.6s ease-in-out infinite; box-shadow: 0 0 70px rgba(79, 209, 255, 0.75); }
+.state { color: var(--muted); letter-spacing: 0.08em; margin: 0; text-transform: uppercase; font-size: 13px; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@media (prefers-reduced-motion: reduce) {
+  .orb, .orb::before { animation: none !important; }
+}
+
+/* Brain switch */
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.seg-btn {
+  min-height: 44px; padding: 10px 14px; font: inherit; color: var(--muted);
+  background: transparent; border: 0; cursor: pointer;
+}
+.seg-btn[aria-pressed="true"] { background: var(--panel-2); color: var(--accent); }
+.switches { display: flex; flex-direction: column; gap: 6px; }
+.toggle { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; min-height: 32px; }
+.toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Conversation */
+.log {
+  flex: 1; min-height: 200px; max-height: 42vh; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 10px; padding: 4px 2px;
+}
+.msg {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  padding: 10px 12px; max-width: 92%;
+}
+.msg.user { align-self: flex-end; background: var(--panel-2); }
+.msg p { margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.who { font-size: 11px; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; }
+
+.composer { display: flex; gap: 8px; }
+.composer input, .panel input {
+  flex: 1; min-width: 0; background: var(--panel); color: var(--text);
+  border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+  font: inherit; font-size: 16px; /* 16px stops iOS zooming in */
+}
+.composer input:focus, .panel input:focus { border-color: var(--accent); outline: none; }
+
+.timers { display: flex; flex-direction: column; gap: 6px; }
+.timer {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px;
+}
+.timer .left { font-variant-numeric: tabular-nums; color: var(--accent); margin-left: auto; margin-right: 8px; }
+
+.foot { color: var(--muted); font-size: 12px; text-align: center; margin: 4px 0 0; }
+
+/* Lock screen */
+#login { justify-content: center; }
+.panel {
+  margin: auto; width: 100%; max-width: 360px; display: flex; flex-direction: column;
+  gap: 12px; align-items: center; text-align: center;
+}

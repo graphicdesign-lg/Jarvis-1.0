@@ -1,0 +1,15 @@
+{
+  "name": "jarvis-1.0",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Private voice-first AI assistant (Claude + ChatGPT) with a password-locked web console.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check lib/brain.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  }
+}

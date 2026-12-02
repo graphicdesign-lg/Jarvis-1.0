@@ -1,0 +1,25 @@
+# One-click private hosting on Render (HTTPS is included, which phone microphones require).
+# Create a Blueprint from the GitHub repo, then fill in the secret values when prompted.
+services:
+  - type: web
+    name: jarvis
+    runtime: node
+    plan: free
+    buildCommand: echo "no dependencies to install"
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ACCESS_PASSWORD
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: TIMEZONE
+        value: Africa/Johannesburg
+      - key: USER_TITLE
+        value: sir

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05090f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="JARVIS">
+  <meta name="robots" content="noindex, nofollow">
+  <title>JARVIS</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <!-- Lock screen -->
+  <main id="login" class="screen" hidden>
+    <form id="loginForm" class="panel" autocomplete="on">
+      <div class="orb small" aria-hidden="true"></div>
+      <h1 class="brand">JARVIS</h1>
+      <p class="muted">Private console. Identify yourself.</p>
+      <label class="sr-only" for="pw">Access password</label>
+      <input id="pw" type="password" name="password" autocomplete="current-password" required placeholder="Access password">
+      <button type="submit" class="btn primary wide">Authenticate</button>
+      <p id="loginErr" class="err" role="alert"></p>
+    </form>
+  </main>
+
+  <!-- Main console -->
+  <main id="app" class="screen" hidden>
+    <header class="topbar">
+      <div class="brand" id="brandName">JARVIS</div>
+      <div class="top-right">
+        <span id="brainLabel" class="pill">CLAUDE</span>
+        <button id="logout" class="btn ghost small" type="button">Lock</button>
+      </div>
+    </header>
+
+    <section class="core" aria-live="polite">
+      <div id="orb" class="orb idle" aria-hidden="true"></div>
+      <p id="state" class="state">Standing by</p>
+    </section>
+
+    <section class="toolbar" aria-label="Controls">
+      <div class="seg" role="group" aria-label="Choose brain">
+        <button type="button" class="seg-btn" data-brain="claude">Claude</button>
+        <button type="button" class="seg-btn" data-brain="openai">ChatGPT</button>
+      </div>
+      <button id="micBtn" type="button" class="btn round" aria-pressed="false" aria-label="Talk to JARVIS (tap to start and stop)">Talk</button>
+      <div class="switches">
+        <label class="toggle"><input id="wake" type="checkbox"> Wake word "Jarvis"</label>
+        <label class="toggle"><input id="speakToggle" type="checkbox" checked> Voice replies</label>
+      </div>
+    </section>
+
+    <section class="chips" aria-label="Quick commands">
+      <button type="button" class="btn small" data-cmd="what time is it">Time</button>
+      <button type="button" class="btn small" data-cmd="what is the date today">Date</button>
+      <button type="button" class="btn small" data-cmd="set a timer for 5 minutes">Timer 5 min</button>
+      <button type="button" class="btn small" data-cmd="stop">Stop speaking</button>
+      <button type="button" class="btn small" data-cmd="clear conversation">Clear</button>
+    </section>
+
+    <section id="log" class="log" aria-label="Conversation"></section>
+
+    <form id="composer" class="composer" autocomplete="off">
+      <label class="sr-only" for="text">Message</label>
+      <input id="text" type="text" maxlength="4000" placeholder="Speak or type a command, sir…" enterkeyhint="send">
+      <button type="submit" class="btn primary">Send</button>
+    </form>
+
+    <section id="timers" class="timers" aria-label="Timers"></section>
+
+    <p class="foot">Voice works while this page is open and unlocked. Keep the screen on for wake-word listening on a phone.</p>
+  </main>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
